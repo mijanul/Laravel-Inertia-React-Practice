@@ -1,0 +1,75 @@
+import AppLayout from '@/layouts/app-layout';
+import { type BreadcrumbItem } from '@/types';
+import { Head, Link, useForm } from '@inertiajs/react';
+import React from 'react';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Create Post',
+        href: '/post/create',
+    },
+];
+
+export default function CreatePost() {
+    const { data, setData, post, processing, errors, reset } = useForm({
+        title: '',
+        content: '',
+    });
+
+    const submit = (e: React.FormEvent) => {
+        e.preventDefault();
+        post('/posts', {
+            onSuccess: () => {
+                reset();
+            },
+        });
+    };
+    return (
+        <AppLayout breadcrumbs={breadcrumbs}>
+            <Head title="Create Post" />
+            <div className="container ms-auto p-4">
+                <div className="mb-4 flex items-center justify-between">
+                    <h1 className="text-2xl font-bold">Create Post</h1>
+                    <Link href={'/posts'} className="rounded bg-gray-500 px-4 py-1 text-white hover:bg-gray-600">
+                        Back to Posts
+                    </Link>
+                </div>
+                <form onSubmit={submit} method="post">
+                    <div className="mb-4">
+                        <label className="block text-sm font-medium text-gray-700" htmlFor="title">
+                            Title
+                        </label>
+                        <input
+                            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 focus:outline-none sm:text-sm"
+                            type="text"
+                            id="title"
+                            name="title"
+                            value={data.title}
+                            onChange={(e) => setData('title', e.target.value)}
+                            required
+                        />
+                    </div>
+                    <div className="mb-4">
+                        <label className="block text-sm font-medium text-gray-700" htmlFor="content">
+                            Content
+                        </label>
+                        <textarea
+                            className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 focus:outline-none sm:text-sm"
+                            id="content"
+                            name="content"
+                            value={data.content}
+                            onChange={(e) => setData('content', e.target.value)}
+                            rows={4}
+                            required
+                        />
+                    </div>
+                    <div className="mb-4">
+                        <button type="submit" className="cursor-pointer rounded bg-gray-500 px-4 py-1 text-white hover:bg-gray-600">
+                            {processing ? 'Creating...' : 'Create Post'}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </AppLayout>
+    );
+}
