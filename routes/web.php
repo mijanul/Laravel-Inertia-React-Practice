@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\GoldenHomesController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -15,6 +16,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 Route::resource('posts', PostController::class)->middleware('auth');
+Route::resource('golden-homes', GoldenHomesController::class)->middleware('auth');
 
-require __DIR__.'/settings.php';
-require __DIR__.'/auth.php';
+require __DIR__ . '/settings.php';
+require __DIR__ . '/auth.php';
