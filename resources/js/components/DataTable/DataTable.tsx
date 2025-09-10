@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ColumnDef, flexRender, getCoreRowModel, getPaginationRowModel, getSortedRowModel, useReactTable } from '@tanstack/react-table';
-import * as React from 'react';
+import { useState } from 'react';
 
 interface DataTableProps<TData, TValue> {
     columns: ColumnDef<TData, TValue>[];
@@ -26,9 +26,9 @@ export function DataTable<TData, TValue>({
     onLimitChange,
     searchTerm,
 }: DataTableProps<TData, TValue>) {
-    const [globalFilter, setGlobalFilter] = React.useState('');
+    const [globalFilter, setGlobalFilter] = useState('');
 
-    const [localPageIndex, setLocalPageIndex] = React.useState(0);
+    const [localPageIndex, setLocalPageIndex] = useState(0);
 
     const table = useReactTable({
         data,
