@@ -23,7 +23,9 @@ export default function Dashboard() {
                         </button>
                     </div>
                     <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
+                        <button className="absolute inset-0 flex h-full w-full items-center justify-center bg-neutral-900/20 text-neutral-900/20 dark:bg-neutral-100/20 dark:text-neutral-100/20">
+                            <Link href={'/golden-homes'}>Golden Homes</Link>
+                        </button>
                     </div>
                     <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
                         <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
