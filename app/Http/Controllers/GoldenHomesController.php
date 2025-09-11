@@ -15,7 +15,7 @@ class GoldenHomesController extends Controller
         $limit = $request->get('limit', 10);
         $search = $request->get('search', '');
         $sortBy = $request->get('sortBy', 'id');
-        $sortOrder = $request->get('sortOrder', 'asc');
+        $sortOrder = $request->get('sortOrder', 'desc');
         $page = $request->get('page', 1);
 
         $query = GoldenHomes::query();

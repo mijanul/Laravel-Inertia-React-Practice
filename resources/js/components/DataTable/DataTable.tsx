@@ -2,6 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Link } from '@inertiajs/react';
 import { ColumnDef, flexRender, getCoreRowModel, getPaginationRowModel, getSortedRowModel, useReactTable } from '@tanstack/react-table';
 import { useState } from 'react';
 
@@ -75,7 +76,7 @@ export function DataTable<TData, TValue>({
 
     return (
         <div className="space-y-6">
-            {/* Search */}
+            {/* Search & Add New */}
             <div className="mb-4 flex items-center justify-between">
                 <div className="relative w-full max-w-md">
                     <Input
@@ -91,6 +92,15 @@ export function DataTable<TData, TValue>({
                         </svg>
                     </span>
                 </div>
+                <Link
+                    href={'/golden-homes/create'}
+                    className="ml-4 flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2 font-semibold text-white shadow transition hover:bg-blue-700"
+                >
+                    <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
+                        <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    </svg>
+                    Add New
+                </Link>
             </div>
 
             {/* Table */}

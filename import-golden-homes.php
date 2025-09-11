@@ -1,7 +1,7 @@
 <?php
 
 // Put your CSV file in the same folder as this file
-$csvFile = 'golden-homes-5001-50000.csv';  // Change this to your actual CSV filename
+$csvFile = 'sql-2.csv';  // Change this to your actual CSV filename
 
 // Check if file exists
 if (!file_exists($csvFile)) {
