@@ -15,7 +15,7 @@ class GoldenHomesController extends Controller
         $limit = $request->get('limit', 10);
         $search = $request->get('search', '');
         $sortBy = $request->get('sortBy', 'id');
-        $sortOrder = $request->get('sortOrder', 'desc');
+        $sortOrder = $request->get('sortOrder', 'asc');
         $page = $request->get('page', 1);
 
         $query = GoldenHomes::query();
@@ -56,10 +56,43 @@ class GoldenHomesController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'location' => 'required|string|max:255',
-            'price' => 'required|numeric',
+            'ghc_name' => 'required|string|max:100',
+            'ghc_mobile' => 'required|digits:10',
+            'distributor_name' => 'required|string',
+            'distributor_id' => 'required|string',
+            'mapped_aso_name' => 'nullable|string',
+            'mapped_aso_mobile' => 'nullable|string',
+            'ghc_state' => 'required|string',
+            'ghc_district' => 'required|string',
+            'ghc_taluka' => 'required|string',
+            'ghc_address' => 'required|string',
+            'ghc_pincode' => 'required|digits:6',
+            'dealer_name' => 'required|string',
+            'dealer_id' => 'required|string',
+            'dealer_mobile' => 'required|string',
+            'ghc_creation_month' => 'required|string',
+            'ghc_date' => 'required|string',
+            'quantity_in_mt' => 'nullable|string',
+            'ghc_quantity' => 'nullable|string',
+            'expected_felicitation_date' => 'required|string',
+            'actual_felicitation_date' => 'required|string',
+            'image_url' => 'nullable|string',
+            'zone' => 'required|string',
+            'status' => 'required|string',
+            'created' => 'required|string',
+            'updated' => 'nullable|string',
+            'first_purchase_date' => 'required|string',
+            'created_date_time' => 'nullable|string',
+            'updated_date_time' => 'nullable|string',
         ]);
+
+        // Set timestamps if not provided
+        if (!isset($validated['created_date_time'])) {
+            $validated['created_date_time'] = now();
+        }
+        if (!isset($validated['updated_date_time'])) {
+            $validated['updated_date_time'] = now();
+        }
 
         GoldenHomes::create($validated);
 
@@ -76,10 +109,38 @@ class GoldenHomesController extends Controller
     public function update(Request $request, GoldenHomes $goldenHome)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'location' => 'required|string|max:255',
-            'price' => 'required|numeric',
+            'ghc_name' => 'required|string|max:100',
+            'ghc_mobile' => 'required|digits:10',
+            'distributor_name' => 'required|string',
+            'distributor_id' => 'required|string',
+            'mapped_aso_name' => 'nullable|string',
+            'mapped_aso_mobile' => 'nullable|string',
+            'ghc_state' => 'required|string',
+            'ghc_district' => 'required|string',
+            'ghc_taluka' => 'required|string',
+            'ghc_address' => 'required|string',
+            'ghc_pincode' => 'required|digits:6',
+            'dealer_name' => 'required|string',
+            'dealer_id' => 'required|string',
+            'dealer_mobile' => 'required|string',
+            'ghc_creation_month' => 'required|string',
+            'ghc_date' => 'required|string',
+            'quantity_in_mt' => 'nullable|string',
+            'ghc_quantity' => 'nullable|string',
+            'expected_felicitation_date' => 'required|string',
+            'actual_felicitation_date' => 'required|string',
+            'image_url' => 'nullable|string',
+            'zone' => 'required|string',
+            'status' => 'required|string',
+            'created' => 'required|string',
+            'updated' => 'nullable|string',
+            'first_purchase_date' => 'required|string',
+            'created_date_time' => 'nullable|string',
+            'updated_date_time' => 'nullable|string',
         ]);
+
+        // Always update the updated_date_time when updating a record
+        $validated['updated_date_time'] = now();
 
         $goldenHome->update($validated);
 

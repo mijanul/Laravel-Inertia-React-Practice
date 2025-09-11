@@ -1,5 +1,6 @@
 import AppLayout from '@/layouts/app-layout';
 import { BreadcrumbItem } from '@/types';
+import { Inertia } from '@inertiajs/inertia';
 import { Link } from '@inertiajs/react';
 import { useForm } from 'react-hook-form';
 import { goldenHomesSchema } from './goldenHomesSchema';
@@ -29,13 +30,26 @@ export default function GoldenHomesCreate() {
         register,
         handleSubmit,
         formState: { errors, isSubmitting },
+        reset,
     } = useForm({
         mode: 'onTouched',
         resolver: zodResolver(goldenHomesSchema),
     });
 
     const onSubmit = (data: any) => {
-        console.log(data);
+        const payload = {
+            ...data,
+            created_date_time: new Date().toISOString(),
+            updated: new Date().toISOString(),
+            created: new Date().toISOString(),
+            updated_date_time: new Date().toISOString(),
+        };
+
+        Inertia.post('/golden-homes', payload, {
+            onSuccess: () => {
+                reset();
+            },
+        });
     };
 
     return (
@@ -340,7 +354,7 @@ export default function GoldenHomesCreate() {
                                 <input
                                     id="quantity_in_mt"
                                     type="number"
-                                    step="0.01"
+                                    step="0.0001"
                                     {...register('quantity_in_mt')}
                                     placeholder="Enter quantity in MT"
                                     className="rounded border px-3 py-2 focus:border-blue-400 focus:outline-none"

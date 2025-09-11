@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const goldenHomesSchema = z.object({
     ghc_name: z.string().min(1, 'GHC Name is required').max(100),
-    ghc_mobile: z.string().regex(/^\d{10}$/, 'Mobile must be 10 digits'),
+    ghc_mobile: z.string().min(10, 'GHC Mobile must be at least 10 digits').max(20, 'GHC Mobile must be at most 20 digits'),
     ghc_state: z.string().min(1, 'State is required'),
     ghc_district: z.string().min(1, 'District is required'),
     ghc_taluka: z.string().min(1, 'Taluka is required'),
@@ -14,7 +14,7 @@ export const goldenHomesSchema = z.object({
     mapped_aso_mobile: z.string().optional(),
     dealer_name: z.string().min(1, 'Dealer name is required'),
     dealer_id: z.string().min(1, 'Dealer ID is required'),
-    dealer_mobile: z.string().min(1, 'Dealer mobile is required'),
+    dealer_mobile: z.string().min(10, 'Dealer mobile must be at least 10 digits').max(20, 'Dealer mobile must be at most 20 digits'),
     ghc_creation_month: z.string().min(1, 'Creation month is required'),
     ghc_date: z.string().min(1, 'GHC date is required'),
     quantity_in_mt: z.string().optional(),
@@ -25,6 +25,6 @@ export const goldenHomesSchema = z.object({
     zone: z.string().min(1, 'Zone is required'),
     status: z.string().min(1, 'Status is required'),
     created: z.string().min(1, 'Created by is required'),
-    updated: z.string().optional(),
+    updated: z.string().min(1, 'Updated by is required'),
     first_purchase_date: z.string().min(1, 'First purchase date is required'),
 });

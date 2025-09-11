@@ -17,6 +17,8 @@ interface DataTableProps<TData, TValue> {
     searchTerm?: string;
     searchValue: string;
     onSearchChange: (value: string) => void;
+    onRowClick?: (row: TData) => void;
+    getRowHref?: (row: TData) => string;
 }
 
 export function DataTable<TData, TValue>({
@@ -30,6 +32,8 @@ export function DataTable<TData, TValue>({
     searchTerm,
     searchValue,
     onSearchChange,
+    onRowClick,
+    getRowHref,
 }: DataTableProps<TData, TValue>) {
     const [localPageIndex, setLocalPageIndex] = useState(0);
 
@@ -105,6 +109,28 @@ export function DataTable<TData, TValue>({
 
             {/* Table */}
             <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-lg">
+                <div className="border-b border-blue-100 bg-gradient-to-r from-blue-50 to-indigo-50 px-4 py-2">
+                    <p className="flex items-center gap-1 text-xs font-medium text-blue-600">
+                        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" className="text-blue-500">
+                            <path
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                            />
+                            <path
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                            />
+                        </svg>
+                        Click any row to view details
+                    </p>
+                </div>
+
                 <table className="min-w-full border-separate">
                     <thead className="bg-gradient-to-r from-blue-50 to-blue-100">
                         {table.getHeaderGroups().map((headerGroup) => (
@@ -130,7 +156,11 @@ export function DataTable<TData, TValue>({
                     <tbody>
                         {table.getRowModel().rows.length ? (
                             table.getRowModel().rows.map((row) => (
-                                <tr key={row.id} className="transition-colors hover:bg-blue-50">
+                                <tr
+                                    key={row.id}
+                                    className="cursor-pointer transition-all duration-200 hover:bg-blue-100 hover:shadow-md"
+                                    onClick={() => onRowClick?.(row.original)}
+                                >
                                     {row.getVisibleCells().map((cell) => (
                                         <td key={cell.id} className="border-b border-gray-100 px-4 py-3 text-sm text-gray-600">
                                             {flexRender(cell.column.columnDef.cell, cell.getContext())}

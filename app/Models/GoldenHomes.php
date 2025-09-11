@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class GoldenHomes extends Model
 {
+    public $timestamps = false;
+
     protected $fillable = [
         'ghc_name',
         'ghc_mobile',
