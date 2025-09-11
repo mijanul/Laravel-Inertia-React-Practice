@@ -14,6 +14,8 @@ interface DataTableProps<TData, TValue> {
     nextPage?: () => void;
     onLimitChange?: (newLimit: number) => void;
     searchTerm?: string;
+    searchValue: string;
+    onSearchChange: (value: string) => void;
 }
 
 export function DataTable<TData, TValue>({
@@ -25,16 +27,16 @@ export function DataTable<TData, TValue>({
     nextPage,
     onLimitChange,
     searchTerm,
+    searchValue,
+    onSearchChange,
 }: DataTableProps<TData, TValue>) {
-    const [globalFilter, setGlobalFilter] = useState('');
-
     const [localPageIndex, setLocalPageIndex] = useState(0);
 
     const table = useReactTable({
         data,
         columns,
         state: {
-            globalFilter,
+            globalFilter: searchValue,
             pagination: {
                 pageIndex: localPageIndex,
                 pageSize: limit,
@@ -42,28 +44,33 @@ export function DataTable<TData, TValue>({
         },
         onPaginationChange: (updater) => {
             if (typeof updater === 'function') {
-                setLocalPageIndex(updater({ pageIndex: localPageIndex, pageSize: limit }).pageIndex);
+                setLocalPageIndex(localPageIndex);
             } else {
                 setLocalPageIndex(updater.pageIndex);
             }
         },
-        onGlobalFilterChange: setGlobalFilter,
+        onGlobalFilterChange: onSearchChange,
         getCoreRowModel: getCoreRowModel(),
         getPaginationRowModel: getPaginationRowModel(),
         getSortedRowModel: getSortedRowModel(),
     });
 
-    const pageIndex = table.getState().pagination.pageIndex;
     const totalPages = Math.max(1, Math.ceil(totalCount / limit));
 
     const previousPageHandler = () => {
-        table.previousPage();
-        previousPage && previousPage();
+        if (localPageIndex > 0) {
+            setLocalPageIndex((prev) => Math.max(prev - 1, 0));
+            table.previousPage();
+            previousPage && previousPage();
+        }
     };
 
     const nextPageHandler = () => {
-        table.nextPage();
-        nextPage && nextPage();
+        if (localPageIndex < totalPages - 1) {
+            setLocalPageIndex((prev) => Math.min(prev + 1, totalPages - 1));
+            table.nextPage();
+            nextPage && nextPage();
+        }
     };
 
     return (
@@ -73,8 +80,8 @@ export function DataTable<TData, TValue>({
                 <div className="relative w-full max-w-md">
                     <Input
                         placeholder={searchTerm ?? 'Search...'}
-                        value={globalFilter ?? ''}
-                        onChange={(e) => setGlobalFilter(e.target.value)}
+                        value={searchValue}
+                        onChange={(e) => onSearchChange(e.target.value)}
                         className="rounded-xl border border-blue-300 bg-white py-2 pr-4 pl-10 font-medium text-blue-700 shadow transition focus:border-blue-500 focus:bg-blue-50 focus:text-blue-900 focus:ring-2 focus:ring-blue-200"
                     />
                     <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-blue-400">
@@ -137,14 +144,14 @@ export function DataTable<TData, TValue>({
                 <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => pageIndex > 0 && previousPageHandler()}
-                    disabled={pageIndex <= 0}
+                    onClick={previousPageHandler}
+                    disabled={localPageIndex <= 0}
                     className="rounded-full border border-blue-300 bg-white px-5 py-2 font-semibold text-blue-600 shadow transition hover:bg-blue-100 disabled:opacity-50"
                 >
                     ← Previous
                 </Button>
                 <span className="text-base font-semibold text-blue-700">
-                    Page <span className="rounded bg-blue-200 px-2 py-1">{pageIndex + 1}</span> of{' '}
+                    Page <span className="rounded bg-blue-200 px-2 py-1">{localPageIndex + 1}</span> of{' '}
                     <span className="rounded bg-blue-200 px-2 py-1">{totalPages}</span>
                 </span>
                 <div className="flex items-center gap-3">
@@ -159,7 +166,7 @@ export function DataTable<TData, TValue>({
                         }}
                         className="rounded-lg border border-blue-300 bg-white px-4 py-2 font-semibold text-blue-700 shadow focus:border-blue-500 focus:ring-blue-500"
                     >
-                        {[10, 20, 30, 40, 50].map((opt) => (
+                        {[10, 20, 30, 40, 50, 100].map((opt) => (
                             <option key={opt} value={opt}>
                                 {opt}
                             </option>
@@ -169,8 +176,8 @@ export function DataTable<TData, TValue>({
                 <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => pageIndex < totalPages - 1 && nextPageHandler()}
-                    disabled={pageIndex >= totalPages - 1}
+                    onClick={nextPageHandler}
+                    disabled={localPageIndex >= totalPages - 1}
                     className="rounded-full border border-blue-300 bg-white px-5 py-2 font-semibold text-blue-600 shadow transition hover:bg-blue-100 disabled:opacity-50"
                 >
                     Next →

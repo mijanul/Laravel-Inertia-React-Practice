@@ -60,11 +60,15 @@ export default function GoldenHomes(props: any) {
     const updateFilters = (newFilters: Partial<typeof props.filters>) => {
         const params: Record<string, any> = {};
 
-        if (newFilters.search ?? search) params.search = newFilters.search ?? search;
-        if (newFilters.limit ?? limit) params.limit = newFilters.limit ?? limit;
-        if (newFilters.sortBy ?? sortBy) params.sortBy = newFilters.sortBy ?? sortBy;
-        if (newFilters.sortOrder ?? sortOrder) params.sortOrder = newFilters.sortOrder ?? sortOrder;
-        if (newFilters.page ?? 1) params.page = newFilters.page ?? 1;
+        params.search = newFilters.search !== undefined ? newFilters.search : search;
+        if (newFilters.limit !== undefined) params.limit = newFilters.limit;
+        else params.limit = limit;
+        if (newFilters.sortBy !== undefined) params.sortBy = newFilters.sortBy;
+        else params.sortBy = sortBy;
+        if (newFilters.sortOrder !== undefined) params.sortOrder = newFilters.sortOrder;
+        else params.sortOrder = sortOrder;
+        if (newFilters.page !== undefined) params.page = newFilters.page;
+        else params.page = 1;
 
         router.get(url, params, {
             preserveState: true,
@@ -102,6 +106,21 @@ export default function GoldenHomes(props: any) {
         updateFilters({ page: newPage });
     };
 
+    const nextPage = () => {
+        const currentPage = props.filters.page || 1;
+        const totalPages = Math.ceil(props.totalCount / limit);
+        if (currentPage < totalPages) {
+            handlePageChange(+currentPage + 1);
+        }
+    };
+
+    const previousPage = () => {
+        const currentPage = props.filters.page || 1;
+        if (currentPage > 1) {
+            handlePageChange(+currentPage - 1);
+        }
+    };
+
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Golden Homes" />
@@ -113,6 +132,10 @@ export default function GoldenHomes(props: any) {
                     totalCount={props.totalCount}
                     columns={columns}
                     data={props.data}
+                    nextPage={nextPage}
+                    previousPage={previousPage}
+                    searchValue={search}
+                    onSearchChange={setSearch}
                 />
             </div>
         </AppLayout>
