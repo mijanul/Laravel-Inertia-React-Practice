@@ -1,0 +1,95 @@
+{
+    "name": "PHP & Node.js Development Environment",
+    "image": "mcr.microsoft.com/devcontainers/php:1-8.2-bullseye",
+
+    "features": {
+        "ghcr.io/devcontainers/features/node:1": {
+            "version": "18",
+            "nodeGypDependencies": true
+        },
+        "ghcr.io/devcontainers/features/git:1": {
+            "version": "latest"
+        },
+        "ghcr.io/devcontainers/features/github-cli:1": {
+            "version": "latest"
+        },
+        "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+            "version": "latest"
+        }
+    },
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                // PHP Extensions
+                "bmewburn.vscode-intelephense-client",
+                "xdebug.php-debug",
+                "DEVSENSE.phptools-vscode",
+                "MehediDracula.php-namespace-resolver",
+
+                // Node.js/JavaScript Extensions
+                "ms-vscode.vscode-typescript-next",
+                "esbenp.prettier-vscode",
+                "dbaeumer.vscode-eslint",
+                "bradlc.vscode-tailwindcss",
+
+                // General Development
+                "ms-vscode.vscode-json",
+                "redhat.vscode-yaml",
+                "ms-python.python",
+                "ms-vscode-remote.remote-containers",
+
+                // Git & GitHub
+                "GitHub.vscode-pull-request-github",
+                "eamodio.gitlens",
+
+                // Utilities
+                "formulahendry.auto-rename-tag",
+                "christian-kohler.path-intellisense",
+                "MS-vsliveshare.vsliveshare",
+                "ms-vscode.live-server"
+            ],
+
+            "settings": {
+                "php.validate.executablePath": "/usr/local/bin/php",
+                "php.debug.executablePath": "/usr/local/bin/php",
+                "intelephense.files.maxSize": 3000000,
+                "editor.formatOnSave": true,
+                "editor.defaultFormatter": "esbenp.prettier-vscode",
+                "php.suggest.basic": false,
+                "typescript.preferences.quoteStyle": "single",
+                "javascript.preferences.quoteStyle": "single",
+                "editor.tabSize": 2,
+                "editor.insertSpaces": true,
+                "files.associations": {
+                    "*.php": "php"
+                }
+            }
+        }
+    },
+
+    "forwardPorts": [3000, 5173, 8000, 8080],
+    "portsAttributes": {
+        "5173": {
+            "label": "Vite Dev Server (React)",
+            "onAutoForward": "notify"
+        },
+        "3000": {
+            "label": "Node Dev Server",
+            "onAutoForward": "notify"
+        },
+        "8000": {
+            "label": "Laravel Dev Server",
+            "onAutoForward": "notify"
+        },
+        "8080": {
+            "label": "Alternative Web Server",
+            "onAutoForward": "notify"
+        }
+    },
+
+    "postCreateCommand": "bash .devcontainer/setup.sh",
+
+    "remoteUser": "vscode",
+    "workspaceFolder": "/workspace"
+}

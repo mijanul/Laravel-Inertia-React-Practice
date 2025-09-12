@@ -158,6 +158,7 @@ export default function GoldenHomes(props: any) {
                 <DataTable
                     searchTerm="Search by name or mobile number"
                     limit={limit}
+                    currentPage={props.filters.page || 1}
                     onLimitChange={handleLimitChange}
                     totalCount={props.totalCount}
                     columns={columns}

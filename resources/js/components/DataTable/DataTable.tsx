@@ -11,6 +11,7 @@ interface DataTableProps<TData, TValue> {
     data: TData[];
     totalCount: number;
     limit: number;
+    currentPage?: number;
     previousPage?: () => void;
     nextPage?: () => void;
     onLimitChange?: (newLimit: number) => void;
@@ -35,6 +36,7 @@ export function DataTable<TData, TValue>({
     onRowClick,
     getRowHref,
 }: DataTableProps<TData, TValue>) {
+    // Don't use local page index state - we'll derive it from the server-side pagination
     const [localPageIndex, setLocalPageIndex] = useState(0);
 
     const table = useReactTable({
